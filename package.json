@@ -1,0 +1,28 @@
+{
+  "name": "localdrop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LocalDrop — Browser-based peer-to-peer file sharing platform using WebRTC DataChannels",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --workspace=@localdrop/server run dev",
+    "dev:client": "npm --workspace=@localdrop/client run dev",
+    "build": "npm --workspace=@localdrop/shared run build && npm --workspace=@localdrop/server run build && npm --workspace=@localdrop/client run build",
+    "start": "npm --workspace=@localdrop/server run start",
+    "share": "node scripts/share-online.mjs",
+    "typecheck": "npm --workspace=@localdrop/shared run typecheck && npm --workspace=@localdrop/server run typecheck && npm --workspace=@localdrop/client run typecheck",
+    "test": "npm --workspace=@localdrop/shared run test && npm --workspace=@localdrop/server run test && npm --workspace=@localdrop/client run test",
+    "test:e2e": "node scripts/run-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

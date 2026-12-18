@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: localdrop
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8787"
+      - key: STATIC_DIR
+        value: /app/client/dist
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: SESSION_TTL_MS
+        value: "900000"

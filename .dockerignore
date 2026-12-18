@@ -1,0 +1,9 @@
+node_modules
+shared/dist
+server/dist
+client/dist
+.git
+.env
+*.log
+playwright-report
+test-results

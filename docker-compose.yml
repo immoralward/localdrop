@@ -1,0 +1,34 @@
+services:
+  localdrop:
+    build: .
+    container_name: localdrop
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      SESSION_TTL_MS: 900000
+      MAX_SESSIONS: 2000
+      ALLOWED_ORIGINS: https://${LOCALDROP_DOMAIN:-localhost}
+      STATIC_DIR: /app/client/dist
+    expose:
+      - "8787"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: localdrop-caddy
+    restart: unless-stopped
+    depends_on:
+      - localdrop
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      LOCALDROP_DOMAIN: ${LOCALDROP_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
